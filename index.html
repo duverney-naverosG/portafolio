@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Duverney Naveros · Full Stack & Electrónica Analógica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #020617;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Gradiente sutil solo verde/azul */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.08), rgba(2, 84, 84, 0.1), transparent 80%);
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 8px;
+        }
+
+        /* Navegación */
+        .glass-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 28px 0 20px;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.3);
+            margin-bottom: 40px;
+            backdrop-filter: blur(2px);
+        }
+        .logo {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.4rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #10b981, #34d399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            position: relative;
+        }
+        .nav-links a:hover {
+            color: #34d399;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #10b981, #6ee7b7);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero-flex {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+            margin-bottom: 70px;
+        }
+        .hero-content {
+            flex: 2;
+        }
+        .badge-glow {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.12);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #6ee7b7;
+            border: 1px solid rgba(16,185,129,0.3);
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(125deg, #ffffff, #a7f3d0, #10b981);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        .hero-desc {
+            color: #94a3b8;
+            max-width: 560px;
+            margin-bottom: 28px;
+            font-size: 1rem;
+            border-left: 3px solid #10b981;
+            padding-left: 20px;
+        }
+        .button-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #10b981;
+            color: #6ee7b7;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 500;
+            transition: 0.2s;
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline:hover {
+            background: #10b98120;
+            border-color: #34d399;
+            color: white;
+        }
+        .btn-primary {
+            background: #10b981;
+            border: 1px solid #10b981;
+            color: #020617;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: 0.2s;
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            background: #059669;
+            border-color: #059669;
+            transform: translateY(-2px);
+        }
+        .circular-photo {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #10b981;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.6);
+            transition: transform 0.3s ease;
+        }
+        .circular-photo:hover {
+            transform: scale(1.03);
+        }
+
+        /* Tools section */
+        .tools-section {
+            margin: 40px 0 40px;
+            background: rgba(2, 6, 23, 0.6);
+            border-radius: 32px;
+            padding: 20px 28px;
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(16,185,129,0.2);
+        }
+        .tools-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #34d399;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .tools-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .tool-badge {
+            background: #0f172a;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #cbd5e6;
+            border-left: 2px solid #10b981;
+            transition: all 0.2s;
+            font-family: 'Fira Code', monospace;
+        }
+        .tool-badge i {
+            margin-right: 8px;
+            color: #34d399;
+        }
+        .tool-badge:hover {
+            transform: translateY(-2px);
+            background: #1e293b;
+            border-left-width: 4px;
+        }
+
+        /* Sección de proyectos destacados (cards de software) */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 70px 0 32px 0;
+            background: linear-gradient(105deg, #ffffff, #10b981, #6ee7b7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            display: inline-block;
+            border-bottom: 2px solid rgba(16,185,129,0.4);
+            padding-bottom: 8px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 32px;
+            margin: 30px 0 30px;
+        }
+        .card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid rgba(16,185,129,0.25);
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #10b981;
+            box-shadow: 0 25px 35px -12px rgba(16,185,129,0.2);
+            background: rgba(16, 24, 46, 0.8);
+        }
+        .card-img {
+            width: 100%;
+            height: 190px;
+            overflow: hidden;
+            background: #0a0f1f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .card:hover .card-img img {
+            transform: scale(1.05);
+        }
+        .card-content {
+            padding: 22px 20px 26px;
+        }
+        .card-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            background: linear-gradient(120deg, #f1f5f9, #a7f3d0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .github-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #0f172a;
+            padding: 10px 20px;
+            border-radius: 40px;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            border: 1px solid #2d3a5e;
+            transition: 0.25s;
+        }
+        .github-btn i {
+            color: #10b981;
+            font-size: 1rem;
+        }
+        .github-btn:hover {
+            background: #10b98120;
+            border-color: #10b981;
+            color: white;
+        }
+
+        /* Experiencia */
+        .exp-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            margin: 25px 0 20px;
+        }
+        .exp-card {
+            background: rgba(2, 6, 23, 0.65);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 24px 32px;
+            border-left: 6px solid #10b981;
+            transition: 0.25s;
+        }
+        .exp-card:hover {
+            background: #0a1123;
+            transform: translateX(6px);
+        }
+        .exp-role {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+        .exp-date {
+            font-size: 0.8rem;
+            color: #6ee7b7;
+            margin: 8px 0 12px;
+            letter-spacing: 0.5px;
+        }
+        .exp-desc {
+            color: #b9c7d9;
+        }
+
+        /* Contacto */
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 45px 0 70px;
+        }
+        .contact-chip {
+            background: #0f172a;
+            border-radius: 80px;
+            padding: 12px 28px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #2d3a5e;
+            transition: 0.2s;
+        }
+        .contact-chip i {
+            color: #34d399;
+            font-size: 1.1rem;
+        }
+        .contact-chip a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .contact-chip:hover {
+            background: #10b98110;
+            border-color: #10b981;
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0 32px;
+            border-top: 1px solid #1e293b;
+            color: #5f7f9e;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 780px) {
+            .hero-flex {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-desc {
+                border-left: none;
+                padding-left: 0;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .container {
+                padding: 0 20px;
+            }
+            .glass-nav {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Navegación -->
+    <div class="glass-nav">
+        <div class="logo">&lt;Duverney Naveros /&gt;</div>
+        <ul class="nav-links">
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#experiencia">Experiencia</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="proyectos-l3.html">L3 Bitácoras</a></li>
+            <li><a href="equipo.html">Equipo</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero con foto circular -->
+    <div class="hero-flex">
+        <div class="hero-content">
+            <div class="badge-glow"><i class="fas fa-code"></i> Full Stack Developer · Electronics Eng (60%)</div>
+            <h1>Duverney Naveros González</h1>
+            <div class="hero-desc">
+                Tecnólogo en Desarrollo de Software - Universidad Surcolombiana 2025<br>
+                Técnico en Contabilización de operaciones contables y financieras - SENA 2026<br>
+                Ing. Electrónica - Universidad Surcolombiana 2023-actual
+            </div>
+            <div class="button-group">
+                <a href="#proyectos" class="btn-outline"><i class="fab fa-github"></i> Ver repositorios</a>
+                <a href="proyectos-l3.html" class="btn-primary"><i class="fas fa-microchip"></i> Electrónica L3</a>
+            </div>
+        </div>
+        <div class="photo-area">
+            <img class="circular-photo" src="static/foto-perfil.jpeg" alt="Duverney Naveros" onerror="this.src='https://placehold.co/210x210/1e293b/10b981?text=DN'">
+        </div>
+    </div>
+
+    <!-- Herramientas: Stack completo (software + hardware) -->
+    <div class="tools-section">
+        <div class="tools-title">
+            <i class="fas fa-microchip"></i> FULL STACK & ELECTRÓNICA
+        </div>
+        <div class="tools-flex">
+            <div class="tool-badge"><i class="fas fa-microchip"></i> ESP32</div>
+            <div class="tool-badge"><i class="fas fa-microchip"></i> Arduino</div>
+            <div class="tool-badge"><i class="fas fa-microchip"></i> TL082 / OP27G</div>
+            <div class="tool-badge"><i class="fab fa-react"></i> React</div>
+            <div class="tool-badge"><i class="fab fa-vuejs"></i> Vue.js</div>
+            <div class="tool-badge"><i class="fab fa-node-js"></i> Node.js</div>
+            <div class="tool-badge"><i class="fas fa-server"></i> Express</div>
+            <div class="tool-badge"><i class="fas fa-database"></i> MongoDB</div>
+            <div class="tool-badge"><i class="fas fa-database"></i> MySQL</div>
+            <div class="tool-badge"><i class="fas fa-database"></i> PostgreSQL</div>
+            <div class="tool-badge"><i class="fab fa-js"></i> JavaScript</div>
+            <div class="tool-badge"><i class="fab fa-python"></i> Python</div>
+            <div class="tool-badge"><i class="fas fa-code"></i> C++</div>
+            <div class="tool-badge"><i class="fab fa-php"></i> PHP</div>
+            <div class="tool-badge"><i class="fab fa-java"></i> Java</div>
+            <div class="tool-badge"><i class="fas fa-pcb"></i> EasyEDA</div>
+            <div class="tool-badge"><i class="fas fa-chart-line"></i> Op-Amps</div>
+        </div>
+    </div>
+
+    <!-- PROYECTOS DESTACADOS (Software) -->
+    <div id="proyectos">
+        <div class="section-title">✨ Proyectos destacados <i class="fas fa-code-branch"></i></div>
+        <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+
+    <!-- EXPERIENCIA -->
+    <div id="experiencia">
+        <div class="section-title">📌 Trayectoria profesional</div>
+        <div class="exp-wrapper">
+            <div class="exp-card">
+                <div class="exp-role">📐 Monitoría Electrónica Analógica I</div>
+                <div class="exp-date">2025B · Universidad Surcolombiana</div>
+                <div class="exp-desc">Apoyo en laboratorios, diseño de prácticas con amplificadores operacionales, simulación de circuitos y asesoría en instrumentación. Consolidación de fundamentos analógicos.</div>
+            </div>
+            <div class="exp-card">
+                <div class="exp-role">🧾 Auxiliar Contable & Automatización</div>
+                <div class="exp-date">8 diciembre 2025 — Actualidad</div>
+                <div class="exp-desc">Registro de operaciones financieras, conciliaciones bancarias, generación de informes fiscales. Implementación de scripts en Python para automatización de reportes y análisis de datos contables.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACTO -->
+    <div id="contacto">
+        <div class="section-title">🌐 Conecta conmigo</div>
+        <div class="contact-flex">
+            <div class="contact-chip"><i class="fas fa-envelope"></i><a href="mailto:u20232218147@usco.edu.co">u20232218147@usco.edu.co</a></div>
+            <div class="contact-chip"><i class="fab fa-github"></i><a href="https://github.com/duverney-naverosG" target="_blank">github/duverney-naverosG</a></div>
+            <div class="contact-chip"><i class="fab fa-linkedin"></i><a href="https://co.linkedin.com/in/duverney-naveros" target="_blank">linkedin.com/in/duverney-naveros</a></div>
+            <div class="contact-chip"><i class="fab fa-whatsapp"></i><a href="https://wa.me/573209295993" target="_blank">+57 3209295993</a></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Duverney Naveros González · Full Stack & Ingeniería Electrónica · 2026 — Transformando ideas en soluciones tecnológicas</p>
+    </footer>
+</div>
+
+<script>
+    // Proyectos destacados (software)
+    const proyectosData = [
+        {
+            titulo: "API IOT incubadora de huevos",
+            imagen: "/static/proyecto1.png",
+            github: "https://github.com/duverney-naverosG/api_incubadora"
+        },
+        {
+            titulo: "BLOG-react-nodej-stackMERN",
+            imagen: "/static/proyecto2.png",
+            github: "https://github.com/duverney-naverosG/BLOG-react-nodej-stackMERN"
+        },
+        {
+            titulo: "sistemaBiblioteca-React-Nodejs-mssqlServer",
+            imagen: "/static/proyecto3.png",
+            github: "https://github.com/duverney-naverosG/sistemaBiblioteca-React-Nodejs-mssqlServer"
+        },
+        {
+            titulo: "sistemaParqueadero-React-Nodejs-MySQL",
+            imagen: "/static/proyecto4.png",
+            github: "https://github.com/duverney-naverosG/sistemaParqueadero-React-Nodejs-MySQL"
+        },
+        {
+            titulo: "ApiRest-nodejs-mongoDB",
+            imagen: "/static/proyecto5.png",
+            github: "https://github.com/duverney-naverosG/ApiRest-nodejs-mongoDB"
+        },
+        {
+            titulo: "ApiRest-nodejs-ORM-posgreSQL",
+            imagen: "/static/proyecto6.png",
+            github: "https://github.com/duverney-naverosG/ApiRest-nodejs-ORM-posgreSQL"
+        },
+        {
+            titulo: "Dashboard-incubadora REACT",
+            imagen: "/static/proyecto7.png",
+            github: "https://github.com/duverney-naverosG/Dashboard-incubadora"
+        }
+    ];
+    
+    const grid = document.getElementById('projectsGrid');
+    
+    function buildCards() {
+        grid.innerHTML = '';
+        proyectosData.forEach(proj => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            const imgDiv = document.createElement('div');
+            imgDiv.className = 'card-img';
+            const img = document.createElement('img');
+            img.src = proj.imagen;
+            img.alt = proj.titulo;
+            img.loading = 'lazy';
+            img.onerror = () => {
+                img.style.display = 'none';
+                const fallbackIcon = document.createElement('i');
+                fallbackIcon.className = 'fas fa-microchip';
+                fallbackIcon.style.fontSize = '3rem';
+                fallbackIcon.style.color = '#10b981';
+                fallbackIcon.style.display = 'flex';
+                fallbackIcon.style.alignItems = 'center';
+                fallbackIcon.style.justifyContent = 'center';
+                fallbackIcon.style.height = '100%';
+                imgDiv.appendChild(fallbackIcon);
+            };
+            imgDiv.appendChild(img);
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'card-content';
+            const titleEl = document.createElement('div');
+            titleEl.className = 'card-title';
+            titleEl.innerText = proj.titulo;
+            
+            const githubLink = document.createElement('a');
+            githubLink.className = 'github-btn';
+            githubLink.href = proj.github;
+            githubLink.target = '_blank';
+            githubLink.rel = 'noopener noreferrer';
+            githubLink.innerHTML = '<i class="fab fa-github"></i> Ver repositorio · GitHub';
+            
+            contentDiv.appendChild(titleEl);
+            contentDiv.appendChild(githubLink);
+            card.appendChild(imgDiv);
+            card.appendChild(contentDiv);
+            
+            grid.appendChild(card);
+        });
+    }
+    
+    buildCards();
+</script>
+</body>
+</html>

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Proyectos L3 · Bitácoras de Electrónica Analógica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #020617;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.08), rgba(2, 84, 84, 0.1), transparent 80%);
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 8px;
+        }
+
+        .glass-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 28px 0 20px;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.3);
+            margin-bottom: 40px;
+        }
+        .logo {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.4rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #10b981, #34d399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            position: relative;
+        }
+        .nav-links a:hover {
+            color: #34d399;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #10b981, #6ee7b7);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 20px 0 32px 0;
+            background: linear-gradient(105deg, #ffffff, #10b981, #6ee7b7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            border-bottom: 2px solid rgba(16,185,129,0.4);
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .bitacora-card {
+            background: rgba(2, 6, 23, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            margin-bottom: 48px;
+            border: 1px solid rgba(16,185,129,0.35);
+            overflow: hidden;
+        }
+        .bitacora-header {
+            background: linear-gradient(95deg, #0a1123, #020617);
+            padding: 24px 32px;
+            border-bottom: 1px solid #10b98140;
+        }
+        .bitacora-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .bitacora-title i {
+            color: #10b981;
+        }
+        .pdf-link {
+            background: #10b98120;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            color: #6ee7b7;
+            text-decoration: none;
+            font-weight: 500;
+            border: 1px solid #10b981;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pdf-link:hover {
+            background: #10b981;
+            color: #020617;
+        }
+        .bitacora-content {
+            padding: 28px 32px;
+            color: #cbd5e6;
+            line-height: 1.6;
+        }
+        .bitacora-content h3 {
+            color: #34d399;
+            margin: 24px 0 12px 0;
+            font-size: 1.3rem;
+        }
+        .bitacora-content h4 {
+            color: #6ee7b7;
+            margin: 16px 0 8px;
+            font-size: 1.1rem;
+        }
+        .bitacora-content ul, .bitacora-content p {
+            margin-bottom: 14px;
+        }
+        .bitacora-content li {
+            margin-left: 24px;
+            margin-bottom: 6px;
+        }
+
+        .bitacora-content table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #0f172a;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+        .bitacora-content th {
+            background: #1e293b;
+            color: #6ee7b7;
+            font-weight: 600;
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 2px solid #10b981;
+        }
+        .bitacora-content td {
+            padding: 10px 16px;
+            border-bottom: 1px solid #2d3a5e;
+        }
+        .bitacora-content tr:last-child td {
+            border-bottom: none;
+        }
+
+        .fotos-section {
+            margin: 32px 0 20px;
+            padding-top: 16px;
+            border-top: 1px dashed rgba(16,185,129,0.3);
+        }
+        .fotos-title {
+            color: #34d399;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .fotos-title i {
+            font-size: 1.3rem;
+        }
+        .fotos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+        .foto-item {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(16,185,129,0.2);
+            transition: 0.2s;
+        }
+        .foto-item:hover {
+            border-color: #10b981;
+            transform: translateY(-4px);
+        }
+        .foto-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+        .foto-desc {
+            padding: 16px;
+        }
+        .foto-desc h5 {
+            color: #e2e8f0;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        .foto-desc p {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-bottom: 0;
+            line-height: 1.4;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0 32px;
+            border-top: 1px solid #1e293b;
+            color: #5f7f9e;
+            font-size: 0.75rem;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 780px) {
+            .container { padding: 0 20px; }
+            .bitacora-title { font-size: 1.3rem; }
+            .glass-nav { flex-direction: column; gap: 16px; }
+            .bitacora-content { padding: 20px; }
+            .fotos-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="glass-nav">
+        <a href="index.html" class="logo">&lt;Duverney Naveros /&gt;</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="proyectos-l3.html" style="color: #34d399;">Proyectos L3</a></li>
+            <li><a href="equipo.html">Equipo</a></li>
+        </ul>
+    </div>
+
+    <div class="section-title"><i class="fas fa-book-open"></i> Proyectos L3 · Bitácoras de electrónica analógica</div>
+
+    <!-- ==================== BITÁCORA 1: Sonda Diferencial Aislada ==================== -->
+    <div class="bitacora-card">
+        <div class="bitacora-header">
+            <div class="bitacora-title">
+                <span><i class="fas fa-waveform"></i> Bitácora -- Sonda Diferencial Aislada (Proyecto 1, Aplicación 36)</span>
+                <a href="/static/pdf/proyecto1.pdf" class="pdf-link" target="_blank"><i class="fas fa-file-pdf"></i> Descargar PDF</a>
+            </div>
+        </div>
+        <div class="bitacora-content">
+            <p>En esta bitácora trabajamos en el diseño e implementación de una <strong>sonda diferencial aislada de bajo costo</strong> basada en amplificadores operacionales TL072. El objetivo era construir un instrumento capaz de medir la diferencia de potencial entre dos puntos flotantes (sin referencia a tierra), algo fundamental en instrumentación y electrónica de potencia.</p>
+            <p>Desde el inicio, el equipo valoró la utilidad de este dispositivo: los equipos comerciales son costosos y no siempre están disponibles en laboratorios educativos. Decidimos apostar por un diseño accesible con componentes estándar, alimentación simétrica de ±15 V y protección contra sobretensiones.</p>
+
+            <h3>Desarrollo y dificultades encontradas</h3>
+            <p>La simulación en Multisim mostraba un comportamiento ideal: alta impedancia de entrada, buen rechazo en modo común y señales limpias. Sin embargo, al montar el circuito en protoboard aparecieron problemas reales:</p>
+            <ul>
+                <li><strong>Ruido de 60 Hz superpuesto a la salida.</strong> La alta impedancia de entrada hacía que la sonda captara interferencia capacitiva de la red eléctrica. Los lazos de tierra empeoraban el problema.</li>
+                <li><strong>Desviación de offset.</strong> Incluso con las entradas en cortocircuito, la salida no era 0 V debido al voltaje de offset del TL072 (≈3 mV). Fue necesario calibrar con el potenciómetro.</li>
+                <li><strong>Protección de entradas.</strong> Incorporamos diodos 1N4148 y Zener para limitar el voltaje diferencial a ±10 V y evitar daños al opamp.</li>
+                <li><strong>Modo AC vs. DC.</strong> El capacitor de acoplamiento AC afectaba la respuesta en baja frecuencia; probamos varios valores hasta lograr un comportamiento adecuado.</li>
+            </ul>
+            <p>El ruido de 60 Hz fue el desafío más persistente. Probamos acortar cables, reorganizar las tierras y añadir desacoplos. Cada mejora reducía el ruido, aunque no desapareció por completo.</p>
+
+            <h3>Mi participación y aportes</h3>
+            <ul>
+                <li><strong>Realicé el análisis teórico del amplificador diferencial</strong>, calculando la ganancia y verificando que el CMRR dependía del balance de resistencias. Propuse emparejar resistencias con la misma tolerancia.</li>
+                <li><strong>Diseñé la red de protección de entradas</strong>, seleccionando los diodos Zener de 10 V y calculando las resistencias limitadoras de corriente.</li>
+                <li><strong>Participé en el montaje en protoboard</strong> y en las pruebas con osciloscopio. Cuando apareció el ruido de 60 Hz, sugerí usar cables apantallados y configurar la tierra en estrella, lo cual redujo parcialmente la interferencia.</li>
+                <li><strong>Colaboré en las conclusiones</strong>, destacando que, a pesar del ruido residual, el prototipo cumplía su función: medir en nodos flotantes con ganancia útil para aplicaciones educativas.</li>
+            </ul>
+
+            <h3>Conclusiones</h3>
+            <p>Este laboratorio nos permitió validar el diseño de una sonda diferencial y comprender las limitaciones de los opamps reales frente a los modelos ideales. Los principales aprendizajes:</p>
+            <ul>
+                <li>La alta impedancia de entrada es deseable pero hace al sistema susceptible al ruido de 60 Hz, exigiendo buen blindaje y gestión de tierras.</li>
+                <li>El offset debe calibrarse activamente para mediciones precisas en DC.</li>
+                <li>La protección de entradas es esencial en un instrumento real.</li>
+                <li>El acoplamiento AC requiere dimensionar el capacitor adecuadamente.</li>
+            </ul>
+            <p>El equipo mostró perseverancia frente al ruido; cada prueba fallida nos daba información para la siguiente iteración. Fortalecimos la comunicación y la toma de decisiones basada en evidencia.</p>
+            <p>Finalmente, <strong>este laboratorio, junto con los desarrollados por mis compañeros en otras aplicaciones, se consolidó en un libro de electrónica analógica</strong>. Nuestro trabajo en la sonda diferencial forma parte de ese material, que servirá como guía para futuros estudiantes.</p>
+
+            <!-- GALERÍA 3 FOTOS -->
+            <div class="fotos-section">
+                <div class="fotos-title"><i class="fas fa-camera"></i> Galería del proyecto</div>
+                <div class="fotos-grid">
+                    <div class="foto-item">
+                        <img class="foto-img" src="/static/img/proyecto1Image1.jpeg" alt="Esquemático sonda diferencial" onerror="this.src='https://placehold.co/600x220/1e293b/10b981?text=Esquem%C3%A1tico+Sonda'">
+                        <div class="foto-desc">
+                            <h5>Figura 1: Esquemático del amplificador diferencial</h5>
+                            <p>Diagrama del circuito con TL072, red de protección con diodos Zener y configuración de ganancia. Se muestra el balance de resistencias para maximizar el CMRR.</p>
+                        </div>
+                    </div>
+                    <div class="foto-item">
+                        <img class="foto-img" src="/static/img/proyecto1Image3.jpeg" alt="Montaje en protoboard" onerror="this.src='https://placehold.co/600x220/1e293b/10b981?text=Montaje+Protoboard'">
+                        <div class="foto-desc">
+                            <h5>Figura 2: Montaje en protoboard</h5>
+                            <p>Implementación física del circuito, mostrando la distribución de componentes, cables apantallados y configuración de tierra en estrella para reducir el ruido de 60 Hz.</p>
+                        </div>
+                    </div>
+                    <div class="foto-item">
+                        <img class="foto-img" src="/static/img/proyecto1Image2.jpeg" alt="Captura de osciloscopio" onerror="this.src='https://placehold.co/600x220/1e293b/10b981?text=Osciloscopio'">
+                        <div class="foto-desc">
+                            <h5>Figura 3: Captura de osciloscopio</h5>
+                            <p>Formas de onda obtenidas: comparación entre señal diferencial medida y ruido residual. Se evidencia el efecto del filtrado y la compensación de offset.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== BITÁCORA 2: Sistema masa-resorte acoplado ==================== -->
+    <div class="bitacora-card">
+        <div class="bitacora-header">
+            <div class="bitacora-title">
+                <span><i class="fas fa-chart-line"></i> Bitácora -- Sistema masa--resorte acoplado (Proyecto 2)</span>
+                <a href="/static/pdf/proyecto2.pdf" class="pdf-link" target="_blank"><i class="fas fa-file-pdf"></i> Descargar PDF</a>
+            </div>
+        </div>
+        <div class="bitacora-content">
+            <p>En esta bitácora trabajamos en el diseño, simulación e implementación de un <strong>sistema analógico que emula la interacción entre dos sistemas masa--resorte acoplados</strong>, utilizando amplificadores operacionales TL082 como bloques de cómputo analógico (sumadores e integradores). El objetivo era construir un Producto Mínimo Viable (MVP) de instrumentación que permitiera visualizar en un osciloscopio la interacción entre dos osciladores acoplados, solucionando una necesidad real identificada en el laboratorio de física mecánica de la universidad.</p>
+            <p>Desde el inicio, el equipo aplicó la metodología <strong>Lean Startup</strong>: primero validamos el problema (visita a laboratorios, entrevistas), luego definimos la propuesta de valor, construimos un MVP, medimos sus resultados y aprendimos para pivotar cuando fue necesario.</p>
+
+            <h3>Desarrollo y dificultades encontradas</h3>
+            <p><strong>Primera aproximación (fallida):</strong> Diseñamos una arquitectura que respetaba estrictamente las ecuaciones diferenciales del modelo masa--resorte, incluyendo inversores adicionales para conservar los signos matemáticos. La simulación con OP27G funcionaba bien.</p>
+            <p><strong>Problema:</strong> Al montar el circuito en protoboard, el sistema era inestable, difícil de acoplar y no mostraba una interacción clara entre canales.</p>
+            <p><strong>Decisión:</strong> <strong>Pivotamos</strong>. Eliminamos los inversores, simplificando la topología para priorizar la funcionalidad sobre la fidelidad matemática estricta. Esta decisión fue clave.</p>
+
+            <h4>Otros problemas reales encontrados:</h4>
+            <ul>
+                <li><strong>Saturación por offset.</strong> El TL082 tiene un voltaje de offset de 3--10 mV. En los integradores, este error se acumulaba hasta saturar la salida. Solución: inyectar un offset externo desde el generador para cancelarlo.</li>
+                <li><strong>Ruido de 60 Hz.</strong> La alta impedancia del circuito captaba interferencia de la red. Mejoramos la distribución de tierras y acortamos cables.</li>
+                <li><strong>Escala temporal muy corta.</strong> El fenómeno ocurría en milisegundos, dificultando su captura en el osciloscopio. Ajustamos la base de tiempo y el trigger repetidamente.</li>
+            </ul>
+
+            <h3>Resultados experimentales</h3>
+            <p>Logramos observar interacción clara entre ambos canales. Modificando el potenciómetro de acoplamiento, la señal del segundo canal cambiaba en amplitud y forma, evidenciando la influencia mutua. Las frecuencias medidas variaron según el ajuste (desde cientos de Hz hasta varios kHz). La comparativa entre simulación ideal (OP27G) y hardware real (TL082) mostró ruido, amortiguamiento y formas no sinusoidales, lo cual documentamos como análisis de error.</p>
+
+            <h3>Mi participación y aportes</h3>
+            <ul>
+                <li><strong>Participé en la fase de empatía y definición del problema</strong>, visitando laboratorios y entrevistando al profesor de física mecánica. Identifiqué que la necesidad real era visualizar la interacción entre sistemas, no solo tener un montaje mecánico.</li>
+                <li><strong>En la simulación</strong>, detecté que la primera arquitectura con inversores era inestable. Propuse al equipo simplificar el diseño (pivotar) y juntos evaluamos los resultados.</li>
+                <li><strong>Participé en el montaje en protoboard</strong> y en la medición con osciloscopio. Cuando el circuito se saturaba por offset, sugerí inyectar una pequeña señal de compensación desde el generador, lo cual permitió visualizar la interacción.</li>
+                <li><strong>Colaboré en el diseño de la PCB</strong> como proyección a una versión futura más robusta.</li>
+            </ul>
+
+            <h3>Conclusiones</h3>
+            <p>Este proyecto nos dejó una lección fundamental en ingeniería: <strong>una implementación matemáticamente más estricta no siempre es la mejor</strong>. La primera arquitectura era "más correcta" en el papel, pero fracasó; el pivote hacia una topología más simple nos permitió alcanzar el objetivo funcional.</p>
+            <p>Otros aprendizajes clave:</p>
+            <ul>
+                <li>El <strong>offset de los opamps</strong> en integradores no puede ignorarse; satura el sistema si no se compensa.</li>
+                <li>El <strong>ruido de 60 Hz</strong> y los <strong>lazos de tierra</strong> afectan significativamente a sistemas de alta impedancia.</li>
+                <li>La metodología <strong>Lean Startup</strong> (construir-medir-aprender, pivotar) es perfectamente aplicable al diseño electrónico.</li>
+            </ul>
+            <p>El equipo demostró <strong>capacidad de adaptación</strong> y <strong>humildad técnica</strong> para abandonar una arquitectura que no funcionaba y probar un nuevo camino. Esto fortaleció nuestra comunicación y nuestra confianza para tomar decisiones basadas en evidencia, no en rigurosidad teórica aislada.</p>
+
+            <!-- GALERÍA 3 FOTOS -->
+            <div class="fotos-section">
+                <div class="fotos-title"><i class="fas fa-camera"></i> Galería del proyecto</div>
+                <div class="fotos-grid">
+                    <div class="foto-item">
+                        <img class="foto-img" src="/static/img/proyecto2image1.png" alt="Diagrama de bloques" onerror="this.src='https://placehold.co/600x220/1e293b/10b981?text=Diagrama+Bloques'">
+                        <div class="foto-desc">
+                            <h5>Figura 1: Diagrama de bloques del sistema</h5>
+                            <p>se presenta el esquemático final del sistema analógico propuesto.</p>
+                        </div>
+                    </div>
+                    <div class="foto-item">
+                        <img class="foto-img" src="/static/img/proyecto2image2.png" alt="Simulación SPICE" onerror="this.src='https://placehold.co/600x220/1e293b/10b981?text=Simulaci%C3%B3n+SPICE'">
+                        <div class="foto-desc">
+                            <h5>Figura 2: Simulación en SPICE</h5>
+                            <p>: Resultado principal de simulación del sistema analógico propuesto, utilizado como referencia para la validación experimental posterior.</p>
+                        </div>
+                    </div>
+                    <div class="foto-item">
+                        <img class="foto-img" src="/static/img/proyecto2image3.png" alt="Resultado experimental" onerror="this.src='https://placehold.co/600x220/1e293b/10b981?text=Osciloscopio'">
+                        <div class="foto-desc">
+                            <h5>Figura 3: Resultado experimental en osciloscopio</h5>
+                            <p>Captura experimental con escala de tiempo de 500 µs/div y frecuencia medida aproximada de 540 Hz.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== BITÁCORA 3: Tutorial EasyEDA y diseño de PCB ==================== -->
+    <div class="bitacora-card">
+        <div class="bitacora-header">
+            <div class="bitacora-title">
+                <span><i class="fas fa-microchip"></i> Bitácora -- Tutorial EasyEDA y diseño de PCB (Proyecto 3)</span>
+                <a href="/static/pdf/proyecto3.pdf" class="pdf-link" target="_blank"><i class="fas fa-file-pdf"></i> Descargar PDF</a>
+            </div>
+        </div>
+        <div class="bitacora-content">
+            <p>En esta bitácora trabajamos en el diseño completo de una <strong>placa de circuito impreso (PCB)</strong> para un ecualizador estéreo de tres bandas con amplificador de potencia TDA2030, utilizando la plataforma EasyEDA. El objetivo era aprender el flujo de trabajo profesional desde el esquemático hasta los archivos de fabricación (Gerbers y BOM), aplicando criterios de <strong>diseño para manufactura (DFM)</strong> y optimizando costos para que el prototipo final no superara los 20 USD.</p>
+            <p>Desde el inicio, el equipo valoró la importancia de esta actividad: muchos estudiantes saben diseñar circuitos en teoría o simularlos, pero no saben cómo llevarlos a una PCB real que sea fabricable, ensamblable y económica.</p>
+
+            <h3>Desarrollo y dificultades encontradas</h3>
+            <p><strong>Circuito elegido:</strong> Ecualizador activo de tres bandas (bajos, medios, agudos) basado en amplificadores operacionales LF353, seguido de una etapa de potencia con TDA2030. La fuente de alimentación es simétrica (±12 V) con reguladores LM7812 y LM7912.</p>
+
+            <h4>Problemas reales durante el diseño en EasyEDA:</h4>
+            <ul>
+                <li><strong>Conflicto de prefijos de componentes.</strong> Al copiar partes del esquema, aparecieron dos resistencias con el mismo designador "R4". El software no permitía convertir a PCB.<br><em>Solución:</em> Usamos la herramienta de anotación automática (Design → Annotate), que renumeró todos los componentes secuencialmente.</li>
+                <li><strong>Asignación incorrecta de huellas (footprints).</strong> Algunos componentes tenían símbolo eléctrico pero no tenían asignado un encapsulado físico.<br><em>Solución:</em> Usamos el administrador de huellas (Footprint Manager) y asignamos manualmente encapsulados THT (through-hole) para facilitar la soldadura.</li>
+                <li><strong>Enrutamiento automático incompleto.</strong> El auto-ruteador dejaba algunas conexiones sin enrutar (99% completado).<br><em>Solución:</em> Terminamos manualmente las pistas faltantes y optimizamos el trazado con ángulos de 45°.</li>
+                <li><strong>Desalineación de archivos de perforación (Drill).</strong> Al exportar los Gerbers, los agujeros aparecían desplazados respecto a los pads en el visor del fabricante.<br><em>Solución:</em> Cambiamos la exportación de coordenadas de "Incremental" a "Absolute".</li>
+                <li><strong>Errores de clearance en etapa de potencia.</strong> El ancho de pista de 1.5 mm para la alimentación invadía el espacio mínimo de seguridad de un pad adyacente.<br><em>Solución:</em> Redujimos localmente el ancho de la pista (neckdown) y la reruteamos con 45°.</li>
+            </ul>
+
+            <h3>Optimización de costos (presupuesto final: 19.96 USD)</h3>
+            <ul>
+                <li>Elegimos tecnología <strong>THT</strong> en lugar de SMD para evitar costos de ensamblaje especializado.</li>
+                <li>Usamos componentes genéricos y estándar (LF353, LM7812, LM7912, TDA2030).</li>
+                <li>Minimizamos el área de la PCB para reducir el costo de fabricación.</li>
+                <li>Excluimos del presupuesto el transformador y el parlante, asumiéndolos como componentes reciclados.</li>
+            </ul>
+
+            <h3>Mi participación y aportes</h3>
+            <ul>
+                <li><strong>Realicé la selección del circuito</strong> (ecualizador + amplificador) evaluando su nivel de complejidad intermedia y su aplicabilidad práctica en sistemas de audio.</li>
+                <li><strong>Diseñé el esquemático en EasyEDA</strong>, colocando los componentes, asignando etiquetas (labels) para mantener el orden y verificando la conectividad.</li>
+                <li><strong>Configuré las reglas de diseño (DRC)</strong> para el enrutamiento: ancho mínimo de pista 0.6 mm (para compatibilidad con fabricación manual), clearance de 0.1524 mm (6 mil), y vías estándar.</li>
+                <li><strong>Participé en el enrutamiento manual</strong> de las pistas críticas (alimentación y salida al parlante), asegurando que soportaran la corriente del TDA2030 (hasta 1.5 A).</li>
+                <li><strong>Generé los archivos de fabricación</strong> (Gerbers, Drill, BOM) y verifiqué la previsualización en el visor de JLCPCB para confirmar que no hubiera errores de alineación.</li>
+            </ul>
+
+            <h3>Conclusiones</h3>
+            <p>Este proyecto nos permitió aprender el flujo completo de diseño de PCB, desde la idea hasta los archivos listos para fabricar. Los principales aprendizajes técnicos fueron:</p>
+            <ul>
+                <li><strong>El DRC (Design Rule Check) no es opcional.</strong> Corregir los errores de clearance y ancho de pista antes de fabricar ahorra dinero y tiempo.</li>
+                <li><strong>La exportación de Gerbers debe revisarse siempre</strong> en un visor externo; los errores de coordenadas (Incremental vs Absolute) son comunes y fáciles de corregir.</li>
+                <li><strong>El DFM (Diseño para Manufactura) debe aplicarse desde el inicio:</strong> elegir THT, minimizar área, usar componentes estándar y evitar acabados especiales reduce drásticamente los costos.</li>
+                <li><strong>Es posible diseñar hardware de calidad con menos de 20 USD</strong> si se toman decisiones inteligentes de selección de componentes y se aprovecha el reciclaje de elementos costosos (transformador, parlante).</li>
+            </ul>
+            <p>El equipo demostró <strong>organización y perseverancia</strong>. El enrutamiento manual de las pistas críticas llevó varias iteraciones, y la depuración de errores en los Gerbers nos tomó tiempo, pero al final logramos un diseño funcional y bien documentado.</p>
+
+            <!-- GALERÍA 3 FOTOS -->
+            <div class="fotos-section">
+                <div class="fotos-title"><i class="fas fa-camera"></i> Galería del proyecto</div>
+                <div class="fotos-grid">
+                    <div class="foto-item">
+                        <img class="foto-img" src="/static/img/proyecto3image1.png" alt="Esquemático EasyEDA" onerror="this.src='https://placehold.co/600x220/1e293b/10b981?text=Esquem%C3%A1tico'">
+                        <div class="foto-desc">
+                            <h5>Figura 1: Esquemático en EasyEDA</h5>
+                            <p>Ecualizador activo de tres bandas con amplificadores operacionales LF353 y etapa de potencia TDA2030. Fuente de alimentación simétrica ±12V con reguladores LM7812 y LM7912.</p>
+                        </div>
+                    </div>
+                    <div class="foto-item">
+                        <img class="foto-img" src="/static/img/proyecto3image2.png" alt="Layout PCB" onerror="this.src='https://placehold.co/600x220/1e293b/10b981?text=Layout+PCB'">
+                        <div class="foto-desc">
+                            <h5>Figura 2: Layout y enrutamiento de PCB</h5>
+                            <p>Vista 2D de la placa, mostrando pistas enrutadas a 45°, plano de tierra con alivios térmicos "Spoke" y área optimizada para reducir costos.</p>
+                        </div>
+                    </div>
+                    <div class="foto-item">
+                        <img class="foto-img" src="/static/img/proyecto3image3.png" alt="Render 3D PCB" onerror="this.src='https://placehold.co/600x220/1e293b/10b981?text=Render+3D'">
+                        <div class="foto-desc">
+                            <h5>Figura 3: Previsualización 3D y Gerbers</h5>
+                            <p>Render 3D de la PCB y verificación de archivos de fabricación (Gerbers y Drill) en el visor de JLCPCB, confirmando que no hay errores de alineación.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== BITÁCORA 4: Sintetizador ECG ==================== -->
+    <div class="bitacora-card">
+        <div class="bitacora-header">
+            <div class="bitacora-title">
+                <span><i class="fas fa-heartbeat"></i> Bitácora -- Modelo conceptual de sintetizador ECG (Proyecto 4)</span>
+                <a href="/static/pdf/proyecto4.pdf" class="pdf-link" target="_blank"><i class="fas fa-file-pdf"></i> Descargar PDF</a>
+            </div>
+        </div>
+        <div class="bitacora-content">
+            <p>En esta bitácora trabajamos en la definición conceptual de un <strong>sintetizador analógico de señal ECG</strong>. El objetivo era comprender la señal ECG como una superposición de subondas (P, QRS, T), identificar sus parámetros cuantitativos, seleccionar anomalías cardíacas traducibles a variables eléctricas, y proponer una arquitectura funcional para su futura implementación.</p>
+
+            <h3>Desarrollo y definiciones clave</h3>
+            <h4>Componentes del ECG normal:</h4>
+            <table>
+                <thead>
+                    <tr><th>Onda</th><th>Amplitud</th><th>Duración</th><th>Significado</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>P</td><td>0.1--0.25 mV</td><td>80--100 ms</td><td>Despolarización auricular</td></tr>
+                    <tr><td>QRS</td><td>1.0--1.5 mV</td><td>80--120 ms</td><td>Despolarización ventricular</td></tr>
+                    <tr><td>T</td><td>0.3--0.5 mV</td><td>150--200 ms</td><td>Repolarización ventricular</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Modelo matemático:</h3>
+            <p>Superposición de subondas:<br>
+            <code>ECG(t) = Σ [P(t-nT) + QRS(t-nT) + T(t-nT)]</code></p>
+
+            <h3>Arquitectura propuesta (5 bloques):</h3>
+            <p>Generador de ritmo → Control temporal → Generadores de P, QRS, T → Sumador → Salida</p>
+
+            <h3>Anomalías y su traducción eléctrica:</h3>
+            <table>
+                <thead>
+                    <tr><th>Anomalía</th><th>Parámetro a modificar</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Taquicardia</td><td>Aumentar frecuencia (T &lt; 600 ms)</td></tr>
+                    <tr><td>Bradicardia</td><td>Disminuir frecuencia (T &gt; 1000 ms)</td></tr>
+                    <tr><td>Hipertrofia ventricular</td><td>Aumentar amplitud del QRS</td></tr>
+                    <tr><td>Isquemia</td><td>Reducir o invertir polaridad de la onda T</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Mi participación y aportes</h3>
+            <ul>
+                <li><strong>Investigué la morfología del ECG</strong> y traduje los parámetros clínicos a especificaciones técnicas.</li>
+                <li><strong>Propuse el modelo de síntesis aditiva</strong> (superposición de subondas) como enfoque principal.</li>
+                <li><strong>Definí la tabla de anomalías</strong> vinculando cada condición cardíaca con un parámetro eléctrico modificable.</li>
+                <li><strong>Diseñé el diagrama de bloques</strong> del sistema, asegurando que fuera realizable con opamps.</li>
+                <li><strong>Redacté los requerimientos funcionales</strong> (frecuencia 40--150 BPM, amplitudes ajustables, polaridad de T controlable).</li>
+            </ul>
+
+            <h3>Conclusiones</h3>
+            <p>Un sistema fisiológico complejo puede modelarse como síntesis aditiva de señales simples. La separación en bloques independientes permite un diseño electrónico modular y escalable. Traducir anomalías médicas a parámetros eléctricos (frecuencia, ganancia, polaridad) es el puente clave entre la ingeniería biomédica y la electrónica analógica. El equipo fortaleció su capacidad de abstracción y traducción entre dominios.</p>
+
+            <!-- GALERÍA 3 FOTOS -->
+            <div class="fotos-section">
+                <div class="fotos-title"><i class="fas fa-camera"></i> Galería del proyecto</div>
+                <div class="fotos-grid">
+                    <div class="foto-item">
+                        <img class="foto-img" src="/static/img/proyecto4image2.png" alt="Morfología ECG" onerror="this.src='https://placehold.co/600x220/1e293b/10b981?text=Morfolog%C3%ADa+ECG'">
+                        <div class="foto-desc">
+                            <h5>Figura 1: Morfología de la señal ECG</h5>
+                            <p>Gráfica que muestra las ondas P, QRS y T con sus amplitudes y duraciones características, junto con los intervalos PR, QT y ST.</p>
+                        </div>
+                    </div>
+                    <div class="foto-item">
+                        <img class="foto-img" src="/static/img/proyecto4image1.png" alt="Diagrama de bloques ECG" onerror="this.src='https://placehold.co/600x220/1e293b/10b981?text=Diagrama+Bloques'">
+                        <div class="foto-desc">
+                            <h5>Figura 2: Diagrama de bloques del sintetizador</h5>
+                            <p>Arquitectura de 5 bloques: Generador de ritmo → Control temporal → Generadores de P, QRS, T → Sumador → Salida. Cada bloque es realizable con opamps.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- ==================== BITÁCORA 5: Proyecto en desarrollo ==================== -->
+    <div class="bitacora-card">
+        <div class="bitacora-header">
+            <div class="bitacora-title">
+                <span><i class="fas fa-microchip"></i> Bitácora -- Proyecto 5 (Título pendiente)</span>
+                <a href="#" class="pdf-link" style="opacity: 0.6; cursor: not-allowed;" onclick="return false;"><i class="fas fa-file-pdf"></i> PDF pendiente</a>
+            </div>
+        </div>
+        <div class="bitacora-content" style="text-align: center; padding: 48px 32px;">
+            <div style="background: rgba(16, 185, 129, 0.1); border-radius: 60px; padding: 20px 40px; display: inline-block; margin-bottom: 24px;">
+                <i class="fas fa-cogs" style="font-size: 3rem; color: #10b981; margin-bottom: 10px; display: block;"></i>
+                <span style="color: #6ee7b7; font-weight: 600; letter-spacing: 2px;">PRÓXIMAMENTE</span>
+            </div>
+            <h3 style="color: #34d399; margin-bottom: 16px;">🚧 En desarrollo 🚧</h3>
+            <p style="max-width: 500px; margin: 0 auto; color: #94a3b8;">
+                Este proyecto se encuentra actualmente en fase de diseño y documentación.<br>
+                Pronto estará disponible toda la información, incluyendo:
+            </p>
+            <ul style="display: inline-block; text-align: left; margin-top: 20px; color: #94a3b8;">
+                <li>📐 Objetivo y alcance del proyecto</li>
+                <li>🔧 Desarrollo y dificultades encontradas</li>
+                <li>📊 Resultados experimentales</li>
+                <li>📸 Galería de imágenes</li>
+                <li>📄 Enlace al PDF descargable</li>
+            </ul>
+            <div style="margin-top: 32px; padding: 16px 24px; background: rgba(16, 185, 129, 0.05); border-radius: 28px; display: inline-block;">
+                <i class="fas fa-calendar-alt" style="color: #10b981; margin-right: 8px;"></i>
+                <span style="color: #6ee7b7;">Fecha estimada de publicación: Julio 2026</span>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Duverney Naveros González · Electrónica analógica & sistemas embebidos · 2026 — Transformando señales en soluciones de instrumentación</p>
+    </footer>
+</div>
+</body>
+</html>

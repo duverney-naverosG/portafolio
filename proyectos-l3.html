@@ -601,32 +601,87 @@
     <div class="bitacora-card">
         <div class="bitacora-header">
             <div class="bitacora-title">
-                <span><i class="fas fa-microchip"></i> Bitácora -- Proyecto 5 (Título pendiente)</span>
-                <a href="#" class="pdf-link" style="opacity: 0.6; cursor: not-allowed;" onclick="return false;"><i class="fas fa-file-pdf"></i> PDF pendiente</a>
+                <span><i class="fas fa-microchip"></i> Bitácora -- Proyecto 5 sintetizador analógico de señal ECG</span>
+                 <a href="/static/pdf/proyecto5.pdf" class="pdf-link" target="_blank"><i class="fas fa-file-pdf"></i> Descargar PDF</a>
             </div>
         </div>
-        <div class="bitacora-content" style="text-align: center; padding: 48px 32px;">
-            <div style="background: rgba(16, 185, 129, 0.1); border-radius: 60px; padding: 20px 40px; display: inline-block; margin-bottom: 24px;">
-                <i class="fas fa-cogs" style="font-size: 3rem; color: #10b981; margin-bottom: 10px; display: block;"></i>
-                <span style="color: #6ee7b7; font-weight: 600; letter-spacing: 2px;">PRÓXIMAMENTE</span>
+        <div class="bitacora-content">
+    <p>El presente proyecto corresponde a la implementación física de un <strong>sintetizador analógico de señal ECG</strong> desarrollado a partir del modelo conceptual establecido en el Proyecto 4. El sistema fue diseñado mediante una arquitectura modular compuesta por generadores independientes de las ondas P, QRS y T, una etapa de sincronización temporal basada en temporizadores NE555 con redes RC, y un sumador analógico que reconstruye la señal electrocardiográfica final.</p>
+    <p>La implementación se realizó sobre protoboard utilizando transistores PNP 2N3906, amplificadores operacionales TL081ACD y µA741, y diodos 1BH62, con alimentación simétrica de ±9 V. Se incorporaron tres interruptores SPST para representar anomalías cardíacas seleccionadas por consenso grupal del curso: <strong>hipertrofia ventricular, inversión de la onda T y ausencia de onda P</strong>.</p>
+
+    <h3>Objetivos</h3>
+    <p><strong>Objetivo General:</strong> Diseñar, implementar y validar experimentalmente un sintetizador analógico de señal ECG capaz de reproducir la morfología básica de un electrocardiograma y representar tres anomalías cardíacas seleccionadas mediante modificaciones eléctricas controladas.</p>
+
+    <h3>Arquitectura del Sistema</h3>
+    <ul>
+        <li><strong>Generadores de sincronización (NE555):</strong> Un NE555 por bloque provee la señal cuadrada que dispara cada etapa.</li>
+        <li><strong>Bloque generador de onda P:</strong> Implementado mediante dos transistores PNP 2N3906, seguidos de µA741 y rectificador de precisión con diodo 1BH62.</li>
+        <li><strong>Bloque generador del complejo QRS:</strong> Combina las ondas R y S. El transistor Q2 controla la conmutación y las redes RC moldean las constantes de tiempo.</li>
+        <li><strong>Bloque generador de onda T:</strong> Implementado mediante rectificador de precisión (superdiodo) con TL081ACD y diodo 1BH62.</li>
+        <li><strong>Etapa sumadora:</strong> µA741 en configuración de sumador inversor.</li>
+    </ul>
+
+    <h3>Dificultades Encontradas</h3>
+    <p><strong>Sincronización temporal:</strong> La principal dificultad fue coordinar la aparición temporal de las subondas. El proceso requirió una semana adicional, estructurado en validación individual por bloque, integración parcial y ajuste fino.</p>
+    <p><strong>Ruido:</strong> Las señales presentan ruido atribuible a capacitancias parásitas e interferencia de 60 Hz, inherentes al montaje en protoboard.</p>
+    <p><strong>Selección de opamps:</strong> El TL081ACD eliminó las oscilaciones del µA741 en la rectificación de precisión, produciendo una morfología más limpia.</p>
+
+    <h3>Implementación de Anomalías</h3>
+    <ul>
+        <li><strong>Hipertrofia ventricular (S2):</strong> Conmutación de resistencia de 10 kΩ a 4.7 kΩ, aumentando la amplitud del pico R.</li>
+        <li><strong>Inversión de onda T (S1):</strong> Etapa inversora (ganancia -1) que produce deflexión negativa de la onda T.</li>
+        <li><strong>Ausencia de onda P (S3):</strong> Desconexión del bloque P del sumador, eliminando la contribución auricular.</li>
+    </ul>
+
+    <h3>Resultados Experimentales</h3>
+    <p>Mediciones con osciloscopio RIGOL (200 ms/div, 200 mV/div):</p>
+    <ul>
+        <li><strong>ECG normal:</strong> Morfología esperada con onda P, QRS y T. Frecuencia: 1.00 Hz.</li>
+        <li><strong>Hipertrofia ventricular:</strong> Aumento notorio en amplitud del pico R (2.59 V p-p).</li>
+        <li><strong>Inversión de onda T:</strong> Onda T como deflexión negativa (2.62 V p-p).</li>
+        <li><strong>Ausencia de onda P:</strong> Ciclo comienza directamente con QRS (2.59 V p-p).</li>
+    </ul>
+
+    <h3>Diseño PCB para Fabricación</h3>
+    <p>Se desarrolló un diseño preliminar de PCB en EasyEDA de dimensiones compactas (4 cm × 8 cm), que servirá como base para una futura fabricación permanente, mejorando el ruido eléctrico y la estabilidad del sistema.</p>
+
+    <h3>Conclusiones</h3>
+    <ul>
+        <li>Se implementó satisfactoriamente un sintetizador analógico de señal ECG con la secuencia temporal correcta de las ondas P, QRS y T.</li>
+        <li>La sincronización temporal fue la mayor dificultad técnica, resuelta con NE555 independientes y validación etapa por etapa.</li>
+        <li>Las tres anomalías seleccionadas fueron implementadas exitosamente.</li>
+        <li>El TL081ACD presentó mejor comportamiento que el µA741 en etapas de rectificación de precisión.</li>
+        <li>El diseño PCB en EasyEDA (4 cm × 8 cm) permite migrar el sistema a una solución más robusta.</li>
+    </ul>
+
+    <!-- GALERÍA 3 FOTOS -->
+    <div class="fotos-section">
+        <div class="fotos-title"><i class="fas fa-camera"></i> Galería del proyecto</div>
+        <div class="fotos-grid">
+            <div class="foto-item">
+                <img class="foto-img" src="/static/img/proyecto5image1.png" alt="Esquema general" onerror="this.src='https://placehold.co/600x220/1e293b/10b981?text=Esquema+General'">
+                <div class="foto-desc">
+                    <h5>Figura 1: Esquema general del sintetizador ECG</h5>
+                    <p>Arquitectura completa mostrando los bloques de onda P, QRS, T, sincronización NE555 y sumador final.</p>
+                </div>
             </div>
-            <h3 style="color: #34d399; margin-bottom: 16px;">🚧 En desarrollo 🚧</h3>
-            <p style="max-width: 500px; margin: 0 auto; color: #94a3b8;">
-                Este proyecto se encuentra actualmente en fase de diseño y documentación.<br>
-                Pronto estará disponible toda la información, incluyendo:
-            </p>
-            <ul style="display: inline-block; text-align: left; margin-top: 20px; color: #94a3b8;">
-                <li>📐 Objetivo y alcance del proyecto</li>
-                <li>🔧 Desarrollo y dificultades encontradas</li>
-                <li>📊 Resultados experimentales</li>
-                <li>📸 Galería de imágenes</li>
-                <li>📄 Enlace al PDF descargable</li>
-            </ul>
-            <div style="margin-top: 32px; padding: 16px 24px; background: rgba(16, 185, 129, 0.05); border-radius: 28px; display: inline-block;">
-                <i class="fas fa-calendar-alt" style="color: #10b981; margin-right: 8px;"></i>
-                <span style="color: #6ee7b7;">Fecha estimada de publicación: Julio 2026</span>
+            <div class="foto-item">
+                <img class="foto-img" src="/static/img/proyecto5image2.png" alt="PCB EasyEDA" onerror="this.src='https://placehold.co/600x220/1e293b/10b981?text=PCB+EasyEDA'">
+                <div class="foto-desc">
+                    <h5>Figura 2: Modelo 3D de la PCB diseñada en EasyEDA</h5>
+                    <p>Tarjeta de dimensiones 4 cm × 8 cm que integra todos los bloques funcionales en formato compacto.</p>
+                </div>
+            </div>
+            <div class="foto-item">
+                <img class="foto-img" src="/static/img/proyecto5image3.png" alt="Resultados osciloscopio" onerror="this.src='https://placehold.co/600x220/1e293b/10b981?text=Se%C3%B1al+ECG'">
+                <div class="foto-desc">
+                    <h5>Figura 3: Señal ECG normal obtenida experimentalmente</h5>
+                    <p>Captura de osciloscopio mostrando la onda P, complejo QRS y onda T. Escala 200 ms/div, 200 mV/div.</p>
+                </div>
             </div>
         </div>
+    </div>
+</div>
     </div>
 
     <footer>
